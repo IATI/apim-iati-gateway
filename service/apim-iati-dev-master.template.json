@@ -82,6 +82,12 @@
     },
     "Branch": {
       "type": "string"
+    },
+    "OriginCertKeyVaultId": {
+      "type": "string",
+      "metadata": {
+        "description": "Key Vault secret URI for the Cloudflare origin certificate (e.g. https://kv-iati-dev.vault.azure.net/secrets/cloudflare-origin-cert)"
+      }
     }
   },
   "resources": [
@@ -110,6 +116,9 @@
           },
           "Environment": {
             "value": "[parameters('Environment')]"
+          },
+          "OriginCertKeyVaultId": {
+            "value": "[parameters('OriginCertKeyVaultId')]"
           }
         }
       },

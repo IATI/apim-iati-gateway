@@ -19,10 +19,11 @@ jobs:
       apimServiceName: apim-iati-PROD
       ApimGatewayHostname: api.iatistandard.org
       ApimDevPortalHostname: developer.iatistandard.org
+      OriginCertKeyVaultId: https://kv-iati-prod.vault.azure.net/secrets/cloudflare-origin-cert
       ApimSKU: Basic
       ApimCapacity: 1 # Basic - max 2
       repoUrl: https://raw.githubusercontent.com/iati/apim-iati-gateway
-      repoBranch: ${GITHUB_REF##*/}
+      repoBranch: ${{ github.ref_name }}
       repoApimPath: service
       RedisConnectionString: ${{ secrets.PROD_REDIS_CONNECTION_STRING }}
       ApplicationInsightsInstanceName: appi-apim
@@ -62,6 +63,7 @@ jobs:
             --parameters ApimCapacity=${{ env.ApimCapacity }} \
             --parameters ApimGatewayHostname=${{ env.ApimGatewayHostname }} \
             --parameters ApimDevPortalHostname=${{ env.ApimDevPortalHostname }} \
+            --parameters OriginCertKeyVaultId=${{ env.OriginCertKeyVaultId }} \
             --parameters RedisConnectionString=${{ env.RedisConnectionString }} \
             --parameters ApplicationInsightsInstanceName=${{ env.ApplicationInsightsInstanceName }} \
             --parameters Branch=${{ env.Branch }} \
