@@ -25,7 +25,7 @@ jobs:
       ApimSKU: Developer
       ApimCapacity: 1
       repoUrl: https://raw.githubusercontent.com/iati/apim-iati-gateway
-      repoBranch: ${GITHUB_REF##*/}
+      repoBranch: ${{ github.ref_name }}
       repoApimPath: service
       RedisConnectionString: ${{ secrets.DEV_REDIS_CONNECTION_STRING }}
       ApplicationInsightsInstanceName: appi-apim
