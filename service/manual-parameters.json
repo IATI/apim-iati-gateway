@@ -8,6 +8,9 @@
     "ApimDevPortalHostname": {
       "value": "dev-developer.iatistandard.org"
     },
+    "OriginCertKeyVaultId": {
+      "value": "https://kv-iati-dev.vault.azure.net/secrets/cloudflare-origin-cert"
+    },
     "Environment": {
       "value": "dev"
     },
